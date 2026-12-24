@@ -1,0 +1,3 @@
+title: "Bigger Zoom Out"
+description: "Lets the camera zoom out much further than the game normally allows. The limit is set in config.json in the mod folder (MaxZoomOut; the game's own limit is 20, this mod's default is 60)."
+staticID: BiggerZoomOut
