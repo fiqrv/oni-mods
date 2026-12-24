@@ -92,13 +92,30 @@ namespace BlueprintMod
     /// <summary>
     /// The tool bar checks every button's hotkey on each key press, and fails on buttons without one
     /// (Action.NumActions is past the end of its list). Such a button can't match any key.
+    /// Checks the list's real length, because other mods make it longer to add their own hotkeys.
     /// </summary>
     [HarmonyPatch(typeof(KButtonEvent), nameof(KButtonEvent.IsAction))]
     public static class KButtonEvent_IsAction_Patch
     {
-        public static bool Prefix(Action action, ref bool __result)
+        public static bool Prefix(Action action, bool[] ___mIsAction, ref bool __result)
         {
-            if (action < Action.NumActions)
+            if (___mIsAction == null || (int)action < ___mIsAction.Length)
+                return true;
+            __result = false;
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// While a tool is selected, the tool bar also compares key bindings. For a button without a hotkey the game
+    /// logs an error and uses its first binding, Escape, instead.
+    /// </summary>
+    [HarmonyPatch(typeof(GameInputMapping), nameof(GameInputMapping.CompareActionKeyCodes))]
+    public static class GameInputMapping_CompareActionKeyCodes_Patch
+    {
+        public static bool Prefix(Action a, Action b, ref bool __result)
+        {
+            if (a != Action.NumActions && b != Action.NumActions)
                 return true;
             __result = false;
             return false;

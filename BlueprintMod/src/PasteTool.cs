@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 namespace BlueprintMod
 {
@@ -70,8 +69,8 @@ namespace BlueprintMod
         private void NothingSaved()
         {
             Notice.Show("No blueprints saved", PlayerController.GetCursorPos(KInputManager.GetMousePos()));
-            // Not from inside the activation itself.
-            GameScheduler.Instance.ScheduleNextFrame("BlueprintPasteClose", _ => Close());
+            // Not from inside the activation itself. The UI scheduler also runs while the game is paused.
+            UIScheduler.Instance.ScheduleNextFrame("BlueprintPasteClose", _ => Close());
         }
 
         private static void Close()
@@ -147,6 +146,8 @@ namespace BlueprintMod
             {
                 if (confirmUntil > 0f && Time.unscaledTime > confirmUntil)
                     CancelConfirm();
+                if (HotkeyListener.Typing)
+                    return;
                 if (Input.GetKeyDown(KeyCode.LeftBracket))
                     Select(index - 1);
                 else if (Input.GetKeyDown(KeyCode.RightBracket))
@@ -164,7 +165,7 @@ namespace BlueprintMod
 
         public override void OnLeftClickDown(Vector3 cursor_pos)
         {
-            if (Current == null || (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()))
+            if (Current == null || (UnityEngine.EventSystems.EventSystem.current != null && UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject()))
                 return;
             try
             {

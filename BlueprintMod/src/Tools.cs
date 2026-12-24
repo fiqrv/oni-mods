@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 namespace BlueprintMod
 {
@@ -29,7 +28,7 @@ namespace BlueprintMod
                     Notice.Show("No buildings in the box", cursorUp);
                     return;
                 }
-                NameDialog.Ask("Blueprint " + DateTime.Now.ToString("yyyy-MM-dd HHmm"), name =>
+                NameDialog.Ask("Blueprint " + System.DateTime.Now.ToString("yyyy-MM-dd HHmm"), name =>
                 {
                     bp.Name = name;
                     BlueprintStore.Save(bp);
@@ -82,6 +81,17 @@ namespace BlueprintMod
     /// <summary>Ctrl+Shift+C and Ctrl+Shift+V.</summary>
     internal class HotkeyListener : MonoBehaviour
     {
+        /// <summary>A text box has the keyboard. (The game has its own global EventSystem class, hence the full name.)</summary>
+        internal static bool Typing
+        {
+            get
+            {
+                var events = UnityEngine.EventSystems.EventSystem.current;
+                var focused = events != null ? events.currentSelectedGameObject : null;
+                return focused != null && focused.GetComponent<TMPro.TMP_InputField>() != null;
+            }
+        }
+
         private void Update()
         {
             bool copy = Input.GetKeyDown(KeyCode.C), paste = Input.GetKeyDown(KeyCode.V);
@@ -90,8 +100,7 @@ namespace BlueprintMod
             if (!(Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl))
                 || !(Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift)))
                 return;
-            var focused = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
-            if (focused != null && focused.GetComponent<TMPro.TMP_InputField>() != null)
+            if (Typing)
                 return;
             var tool = copy ? (InterfaceTool)BlueprintCopyTool.Instance : BlueprintPasteTool.Instance;
             if (tool != null && PlayerController.Instance != null)

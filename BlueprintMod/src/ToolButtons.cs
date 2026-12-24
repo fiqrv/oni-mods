@@ -33,6 +33,10 @@ namespace BlueprintMod
             menu.basicTools.Add(ToolMenu.CreateToolCollection(new LocString(name), sprite, Action.NumActions, tool, new LocString(tooltip), false));
         }
 
+        // Called by reflection: the ReadOnlySpan overload next to it doesn't compile against .NET Framework.
+        private static readonly System.Reflection.MethodInfo loadImage =
+            AccessTools.Method(typeof(ImageConversion), "LoadImage", new[] { typeof(Texture2D), typeof(byte[]) });
+
         /// <summary>Registers icons\name.png from the mod's folder as a game sprite. Null if it isn't there.</summary>
         private static string LoadIcon(string name)
         {
@@ -43,7 +47,7 @@ namespace BlueprintMod
             if (!File.Exists(file))
                 return null;
             var texture = new Texture2D(2, 2, TextureFormat.RGBA32, true) { name = id, filterMode = FilterMode.Trilinear };
-            if (!texture.LoadImage(File.ReadAllBytes(file)))
+            if (!(bool)loadImage.Invoke(null, new object[] { texture, File.ReadAllBytes(file) }))
                 return null;
             var sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f));
             sprite.name = id;

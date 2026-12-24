@@ -105,7 +105,7 @@ namespace BlueprintMod
         public static void Delete(Blueprint bp)
         {
             Directory.CreateDirectory(DeletedFolder);
-            string name = Path.GetFileNameWithoutExtension(bp.FilePath) + DateTime.Now.ToString(" yyyy-MM-dd HHmmss");
+            string name = Path.GetFileNameWithoutExtension(bp.FilePath) + System.DateTime.Now.ToString(" yyyy-MM-dd HHmmss");
             File.Move(bp.FilePath, Path.Combine(DeletedFolder, name + ".json"));
         }
     }

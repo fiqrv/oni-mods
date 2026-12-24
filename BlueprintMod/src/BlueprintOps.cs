@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
 using UnityEngine;
 
 namespace BlueprintMod
@@ -105,10 +106,7 @@ namespace BlueprintMod
 
                 var orientation = (Orientation)b.Orientation;
                 var pos = Grid.CellToPosCBC(cell, def.SceneLayer);
-                var order = def.IsValidPlaceLocation(def.BuildingPreview, cell, orientation, out _)
-                    ? def.TryPlace(def.BuildingPreview, pos, orientation, MaterialPlan.MaterialsFor(b, def, groups),
-                        string.IsNullOrEmpty(b.Skin) ? "DEFAULT_FACADE" : b.Skin)
-                    : null;
+                var order = Place(def, pos, orientation, MaterialPlan.MaterialsFor(b, def, groups), SkinFor(b));
                 if (order == null)
                 {
                     result.Blocked++;
@@ -127,6 +125,40 @@ namespace BlueprintMod
                 }
             }
             return result;
+        }
+
+        /// <summary>
+        /// Places one build order, or returns null if it doesn't fit. To check automation ports the game reads their
+        /// cells from the preview object and puts port markers on the map, so those buildings need a preview of their
+        /// own at the right place and rotation. Using the shared prefab would leave its markers behind.
+        /// </summary>
+        private static GameObject Place(BuildingDef def, Vector3 pos, Orientation orientation, List<Tag> materials, string skin)
+        {
+            var prefab = def.BuildingPreview;
+            if (prefab.GetComponent<LogicPorts>() == null && prefab.GetComponent<LogicGateBase>() == null)
+                return def.TryPlace(prefab, pos, orientation, materials, skin);
+
+            var preview = GameUtil.KInstantiate(prefab, pos, Grid.SceneLayer.Ore, null, LayerMask.NameToLayer("Place"));
+            try
+            {
+                preview.GetComponent<Rotatable>()?.SetOrientation(orientation);
+                return def.TryPlace(preview, pos, orientation, materials, skin);
+            }
+            finally
+            {
+                // It was never switched on, so it won't clean up its markers by itself.
+                var ports = preview.GetComponent<LogicPorts>();
+                if (ports != null)
+                    Traverse.Create(ports).Method("DestroyVisualizers").GetValue();
+                Object.Destroy(preview);
+            }
+        }
+
+        /// <summary>The saved skin if it still exists and the player has it, else the building's normal look.</summary>
+        private static string SkinFor(BlueprintBuilding b)
+        {
+            var skin = string.IsNullOrEmpty(b.Skin) ? null : Db.GetBuildingFacades().TryGet(b.Skin);
+            return skin != null && skin.IsUnlocked() ? b.Skin : "DEFAULT_FACADE";
         }
 
         private static bool IsSameThere(BuildingDef def, int cell)
