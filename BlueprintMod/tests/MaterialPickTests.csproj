@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs the mod's material choice logic without the game: run from the BlueprintMod folder: dotnet run (project tests) -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\src\MaterialPick.cs" Link="MaterialPick.cs" />
+  </ItemGroup>
+</Project>

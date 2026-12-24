@@ -1,0 +1,3 @@
+title: "Blueprint Mod"
+description: "Copy an area of your base into a named blueprint file and paste it as build orders in any colony. Use the Save Blueprint and Paste Blueprint buttons in the tool bar (or Ctrl+Shift+C / Ctrl+Shift+V). Missing materials are swapped automatically, and you can pick replacements while pasting."
+staticID: BlueprintMod.CopyPaste
