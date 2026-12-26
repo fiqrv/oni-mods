@@ -9,6 +9,11 @@ My own Oxygen Not Included mods. Made for game build 766861.
 | [BetterPrintingPod](BetterPrintingPod) | Choose what the Printing Pod prints | 1.4.0 |
 | [GiantPlanet](GiantPlanet) | Bigger planets, a 29 planet start, paused empty planets | 1.3.0 |
 
+## Also here
+
+- [Blueprints](Blueprints): blueprints saved with Blueprint Mod 1.3.0. They go in `Documents\Klei\OxygenNotIncluded\Blueprints`.
+- [BlueprintSite](BlueprintSite): a picture book of builds. Open `index.html` in a browser; `starter-backup.json` is its backup file.
+
 ## Install on a new computer
 
 Needs the game (Steam) and the .NET SDK. In each mod's folder:
@@ -30,7 +35,7 @@ All four mods build without warnings against game build 766861, and all their pa
 
 Try these in BlueprintMod in the game: the tool bar icons, the size and position of the blue box, typing a name, pasting rotated buildings, buildings with automation ports, and pipes and wires. A pipe or wire cut by the edge of the saved box keeps its connection to the outside.
 
-The original 1.3.0 source and the blueprints saved with it are on another computer. The JSON field names in `Blueprint.cs` are new and may not match those files.
+The blueprints in [Blueprints](Blueprints) were saved with the original 1.3.0, whose source is on another computer. The rewrite here (1.3.1) cannot read them: the JSON fields in `Blueprint.cs` differ.
 
 ## Check against the game
 

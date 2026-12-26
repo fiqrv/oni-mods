@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ONI blueprint book</title>
+<meta name="claude:search" content="A personal picture library of Oxygen Not Included builds. Each blueprint is a set of in-game screenshots, one per overlay such as base, power, plumbing, ventilation and automation, that you flip between to rebuild the layout tile by tile. Searchable by name, category and tag, with notes and a built tick per playthrough. Looks like a dark plum colony-sim interface. Also known as a build gallery, base design scrapbook or layout cheat sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f2fa,#15111b);--panel:light-dark(#fff,#1f1928);--line:light-dark(#e2dcea,#342b40);
+--ink:light-dark(#1d1626,#efe9f6);--mute:light-dark(#625a6e,#a89fb5);
+--plum:#3a2850;--plum2:#4d3768;--teal:light-dark(#0f8f84,#3fd2c2);--tealbg:light-dark(#dff5f2,#173431);
+--orange:light-dark(#c8580a,#ff9a42);--orangebg:light-dark(#fff0e2,#3a2512);--stage:#241a30}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2","Nunito Sans",sans-serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+a{color:var(--teal)}
+img{max-width:100%}
+.g{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+
+header{background:var(--plum);color:#f4eefb}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;padding-block:18px 14px}
+header h1{font-size:clamp(32px,4.5vw,48px);font-weight:800}
+.run{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;color:#d9cfe6}
+.run b{color:#ffb978}
+
+.bar{background:var(--plum2);position:sticky;top:0;z-index:5}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:10px}
+.bar input[type=search]{flex:1 1 220px;height:44px;border-radius:10px;border:0;padding:0 14px;background:#f4eefb;color:#1d1626;font-size:16px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:700}
+.btn.p{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#0c1f1d)}
+.ghost{background:transparent;color:#f4eefb;border:1px solid #7c6699}
+.btn.warn{color:var(--orange)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding-block:14px 8px}
+.chip{min-height:40px;padding:0 14px 0 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.chip i{width:12px;height:12px;border-radius:50%;background:var(--c,#999);display:block}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip small{opacity:.7;font-weight:600}
+#status{color:var(--mute);font-size:14px;padding:4px 0 10px}
+
+/* gallery */
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;padding-bottom:48px}
+.card{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:0;overflow:hidden}
+.card .th{aspect-ratio:16/9;background:var(--stage);display:grid;place-items:center;color:#a89fb5;font-size:14px}
+.card .th img{width:100%;height:100%;object-fit:contain}
+.card div.t{padding:10px 12px 12px;border-top:4px solid var(--c)}
+.card h3{font-size:20px;font-weight:600}
+.card p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.dots span{font-size:12px;padding:0 7px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
+.built{color:var(--orange);font-weight:800}
+
+/* detail */
+#detail{padding-bottom:48px}
+.dhead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-end;padding-block:16px 12px}
+.dhead h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+.dhead p{margin:0 0 4px;font-weight:800}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.ovt{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.ovt button{flex:none;min-height:44px;padding:0 14px;border-radius:10px 10px 0 0;border:1px solid var(--line);border-bottom:0;background:var(--panel);font-weight:700;display:flex;gap:8px;align-items:center}
+.ovt button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.ovt button[aria-selected=true]{background:var(--stage);color:#f4eefb;border-color:var(--stage)}
+.stage{background:var(--stage);border-radius:0 12px 12px 12px;padding:10px;display:grid;place-items:center;min-height:200px}
+.stage img{display:block;max-height:72vh;width:auto;border-radius:6px;cursor:zoom-in}
+.stage .none{color:#a89fb5;padding:40px;text-align:center}
+.ovnote{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:var(--tealbg);white-space:pre-wrap}
+.hint{font-size:14px;color:var(--mute);margin:8px 0 0}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:18px}
+.info h3{font-size:22px;margin-bottom:6px}
+.notes{white-space:pre-wrap;background:var(--orangebg);border-radius:12px;padding:12px 14px;margin:0}
+.tag{font-size:13px;padding:1px 8px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--mute)}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+
+.empty{max-width:720px;padding:28px 0 60px;color:var(--ink);font-size:16px}
+.empty h2{font-size:34px;margin-bottom:8px}
+.empty ol{padding-left:20px}
+
+/* dialogs */
+dialog{border:0;border-radius:16px;padding:0;width:min(900px,calc(100% - 24px));background:var(--panel);color:var(--ink);max-height:calc(100% - 24px)}
+dialog::backdrop{background:#0d0912cc}
+dialog form,dialog .in{padding:20px}
+dialog h2{font-size:30px;margin-bottom:12px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:15px}
+label small{font-weight:400;color:var(--mute)}
+.full{grid-column:1/-1}
+input[type=text],input[type=url],select,textarea{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px;font-size:16px;min-height:44px}
+textarea{min-height:80px;resize:vertical}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
+.slot{border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.slot.sel{border-color:var(--teal);border-style:solid}
+.slot.over{border-color:var(--orange)}
+.slot h4{margin:0;font-size:15px;display:flex;gap:6px;align-items:center}
+.slot h4 i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.slot .pic{aspect-ratio:16/9;border-radius:8px;background:var(--stage);display:grid;place-items:center;color:#a89fb5;font-size:13px;text-align:center;padding:4px;cursor:pointer;border:0;width:100%}
+.slot .pic img{width:100%;height:100%;object-fit:contain}
+.slot textarea{min-height:44px;font-size:15px;padding:6px 8px}
+.slot .row{display:flex;gap:6px;flex-wrap:wrap}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:16px;position:sticky;bottom:0;background:var(--panel);padding-block:10px}
+#zoom{width:calc(100% - 16px);max-width:none;background:#000}
+#zoom .in{padding:8px;display:grid;gap:8px}
+#zoom img{width:100%;height:auto;display:block}
+#zoom .zb{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;color:#fff}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:calc(100% - 32px)}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* tile grid */
+.pw{position:relative;display:inline-block;line-height:0;max-width:100%}
+.pw img{display:block}
+.pw svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pw.on svg{pointer-events:auto;cursor:crosshair}
+.gl{stroke:#fff;stroke-opacity:.55;vector-effect:non-scaling-stroke;stroke-width:1}
+.gl5{stroke:#ffd84a;stroke-opacity:.85;vector-effect:non-scaling-stroke;stroke-width:1.6}
+.glab{fill:#fff;paint-order:stroke;stroke:#000;stroke-width:3px;font-weight:800;font-family:"Nunito Sans",sans-serif}
+.ghi{fill:#3fd2c2;fill-opacity:.35;stroke:#3fd2c2;vector-effect:non-scaling-stroke;stroke-width:2}
+.gtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.gtools .read{font-weight:800;color:var(--teal)}
+.gtools .tip{font-size:14px;color:var(--mute)}
+.adj{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 14px;margin-top:10px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.adj input[type=number]{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px;font-size:16px;min-height:44px;width:100%}
+.adj input[type=range]{width:100%;min-height:32px;accent-color:var(--teal)}
+.adj .row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.adj .row label{flex-direction:row;align-items:center;font-weight:600}
+.adj .row input[type=checkbox]{width:22px;height:22px;accent-color:var(--teal)}
+#zoom .pw{display:block}
+#zoom .pw img{width:100%;height:auto}
+.local{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.local[hidden]{display:none}
+</style>
+</head>
+<body>
+<header class="g">
+ <div class="wrap">
+  <h1>ONI blueprint book</h1>
+  <div class="run"><span>Current colony:</span> <b id="runName">My colony</b> <span id="runStat"></span>
+   <button class="btn ghost sm" id="newRun" type="button">New playthrough</button></div>
+  <div class="local" id="localBar" hidden><span>Saved in this browser.</span><button class="btn ghost sm" id="bkOut" type="button">Download backup</button><button class="btn ghost sm" id="bkIn" type="button">Restore backup</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
+ </div>
+</header>
+
+<div class="bar g">
+ <div class="wrap">
+  <button class="btn ghost" id="home" type="button" hidden>All builds</button>
+  <input type="search" id="q" placeholder="Search builds and tags…" aria-label="Search blueprints">
+  <button class="btn p" id="addBtn" type="button">Add blueprint</button>
+ </div>
+</div>
+
+<main class="g">
+ <div class="wrap">
+  <div id="gallery">
+   <div class="chips" id="chips" role="toolbar" aria-label="Categories"></div>
+   <div id="status">Loading your blueprints…</div>
+   <div id="list"></div>
+  </div>
+  <section id="detail" hidden></section>
+ </div>
+</main>
+
+<dialog id="edit">
+ <form id="ef" method="dialog">
+  <h2 id="efTitle">New blueprint</h2>
+  <div class="f">
+   <label class="full">Name<input type="text" id="e_title" required placeholder="e.g. 8-cot barracks"></label>
+   <label>Category<select id="e_cat"></select></label>
+   <label>Game version<select id="e_dlc"></select></label>
+   <label>Stage<select id="e_stage"></select></label>
+   <label>Tags <small>comma separated</small><input type="text" id="e_tags" placeholder="bedroom, compact"></label>
+   <div class="full">
+    <p style="margin:6px 0 8px;font-weight:700">Screenshots, one per overlay <small style="font-weight:400;color:var(--mute)">Click a slot to pick a file, drop an image on it, or select it and press Ctrl+V to paste a screenshot.</small></p>
+    <div class="slots" id="slots"></div>
+   </div>
+   <label class="full">Notes <small>optional: what it's for, gotchas, settings</small><textarea id="e_notes"></textarea></label>
+   <label>Video or source link <small>optional</small><input type="url" id="e_url" placeholder="https://www.youtube.com/watch?v=…"></label>
+   <label>Creator <small>optional</small><input type="text" id="e_by"></label>
+  </div>
+  <input type="file" id="e_file" accept="image/*" hidden>
+  <div class="foot">
+   <button class="btn warn" type="button" id="e_del">Delete</button>
+   <button class="btn" type="button" id="e_cancel">Cancel</button>
+   <button class="btn p" type="submit" id="e_save">Save blueprint</button>
+  </div>
+ </form>
+</dialog>
+
+<dialog id="zoom" aria-label="Full-size screenshot">
+ <div class="in">
+  <div class="zb"><b id="zT"></b><span class="acts"><button class="btn sm" type="button" id="zPrev">Previous overlay</button><button class="btn sm" type="button" id="zNext">Next overlay</button><button class="btn sm" type="button" id="zClose">Close</button></span></div>
+  <div class="pw" id="zWrap"></div>
+ </div>
+</dialog>
+
+<dialog id="conf">
+ <div class="in">
+  <h2 id="cfT">Start a new playthrough?</h2>
+  <p id="cfP">This clears every built mark. Your blueprints stay.</p>
+  <label id="cfL">Colony name<input type="text" id="cfName" placeholder="e.g. Terra seed 123"></label>
+  <div class="foot"><button class="btn" type="button" id="cfNo">Cancel</button><button class="btn p" type="button" id="cfYes">Start fresh</button></div>
+ </div>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const CATS=[
+ ["oxygen","Oxygen","#5ab8e8"],["power","Power","#f4c430"],["food","Food & farming","#8bc34a"],
+ ["water","Water & plumbing","#3d7be0"],["ranching","Ranching","#e7925b"],["temperature","Cooling & heat","#e5484d"],
+ ["industry","Industry & refining","#a48ad6"],["geysers","Geyser taming","#4fc1c6"],["rocketry","Rocketry & space","#7c8597"],
+ ["rooms","Rooms & morale","#f07fb0"],["layout","Base layout","#b08a6a"],["automation","Automation","#59c26b"],["other","Other","#9aa0a6"]];
+const OVS=[
+ ["base","Base","#b08a6a"],["power","Power","#f4c430"],["plumbing","Plumbing","#3d7be0"],["ventilation","Ventilation","#9fb6c2"],
+ ["automation","Automation","#59c26b"],["conveyor","Shipping","#a48ad6"],["oxygen","Oxygen","#5ab8e8"],["temperature","Temperature","#e5484d"],
+ ["rooms","Rooms","#f07fb0"],["decor","Decor","#e7c35b"],["materials","Materials","#8d7b6a"],["extra","Extra view","#9aa0a6"]];
+const DLCS=[["both","Base game & Spaced Out"],["base","Base game only"],["so","Spaced Out only"]];
+const STAGES=[["early","Early game"],["mid","Mid game"],["late","Late game"]];
+const cat=k=>CATS.find(c=>c[0]===k)||CATS[CATS.length-1];
+const lab=(arr,k)=>(arr.find(a=>a[0]===k)||[k,k])[1];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const okId=s=>/^[A-Za-z0-9_-]+$/.test(s||"");
+const num=(v,d)=>Number.isFinite(+v)&&v!==""&&v!=null?+v:d;
+const S={items:new Map(),prog:new Map(),run:{name:"My colony"},q:"",cat:"all",sel:null,ov:"base",editing:null,draft:{},slot:"base",loaded:false,
+ showGrid:true,adjust:false,gdraft:null,hover:null};
+try{S.showGrid=localStorage.getItem("oni-grid")!=="off"}catch{}
+
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2600)};
+const safeUrl=u=>/^https:\/\//i.test(u||"")?u:"";
+const slug=t=>(String(t).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"build")+"-"+Math.random().toString(36).slice(2,6);
+const normGrid=g=>g&&typeof g==="object"&&num(g.size,0)>=4?{size:+g.size,ox:num(g.ox,0),oy:num(g.oy,0)}:null;
+function norm(o){
+ o=o&&typeof o==="object"?o:{};
+ const ov={};for(const [k] of OVS){const v=o.overlays?.[k];if(v&&(okId(v.img)||v.note)){ov[k]={img:okId(v.img)?v.img:"",note:String(v.note||"")};const g=normGrid(v.grid);if(g)ov[k].grid=g}}
+ return {id:/^[a-z0-9][a-z0-9-]{0,80}$/.test(o.id||"")?o.id:slug(o.title||"build"),
+  title:String(o.title||"Untitled build").slice(0,140),category:cat(o.category)[0],
+  dlc:DLCS.some(d=>d[0]===o.dlc)?o.dlc:"both",stage:STAGES.some(d=>d[0]===o.stage)?o.stage:"early",
+  tags:(Array.isArray(o.tags)?o.tags:String(o.tags||"").split(",")).map(t=>String(t).trim().toLowerCase()).filter(Boolean),
+  notes:String(o.notes||""),video:{url:safeUrl(o.video?.url),by:String(o.video?.by||"")},overlays:ov,grid:normGrid(o.grid),
+  created:o.created||Date.now(),updated:o.updated||Date.now()};
+}
+const ovList=b=>OVS.filter(o=>b.overlays[o[0]]);
+const firstImg=b=>ovList(b).map(o=>b.overlays[o[0]].img).find(Boolean);
+const built=id=>!!S.prog.get(id)?.built;
+const gridOf=(b,k)=>b.overlays[k]?.grid||b.grid||null;
+
+/* ================= storage: online (claude db + assets) or local (this browser) ================= */
+const store={mode:"none",urls:new Map(),cb:{}};
+store.url=id=>store.mode==="online"?"/_blob/"+id:(store.urls.get(id)||"");
+async function initOnline(db,assets){
+ store.mode="online";store.canUpload=!!assets;
+ store.set=(p,o)=>db.doc(p).set(JSON.parse(JSON.stringify(o)));
+ store.del=p=>db.doc(p).delete();
+ store.upload=async f=>{if(!assets)throw new Error("Picture uploads aren't available in this view");return (await assets.upload(f)).id};
+ const timer=setTimeout(()=>{if(!S.loaded)$("status").textContent="Still waiting for your saved blueprints…"},10000);
+ db.collection("blueprints").onSnapshot(s=>{
+  S.items=new Map(s.docs.map(d=>[d.id,norm({...d.data(),id:d.id})]));
+  if(!s.metadata.fromCache){S.loaded=true;clearTimeout(timer)}
+  refresh();
+  if(S.pending&&S.loaded){const d=S.pending;S.pending=null;openEdit(S.items.get(d.editing)||null);fill(d.form||{});S.draft=d.draft||{};Object.values(S.draft).forEach(x=>x&&(x.busy=false));renderSlots()}
+ },e=>{S.loaded=true;clearTimeout(timer);$("status").textContent="Couldn't load your blueprints ("+(e?.message||"error")+")."});
+ db.collection("progress").onSnapshot(s=>{S.prog=new Map(s.docs.map(d=>[d.id,{built:!!d.data().built}]));refresh()},()=>{});
+ db.doc("meta/run").onSnapshot(s=>{if(s.exists){S.run=s.data();$("runName").textContent=S.run.name||"My colony"}},()=>{});
+}
+function idb(){return new Promise((ok,no)=>{const r=indexedDB.open("oni-blueprint-book",1);r.onupgradeneeded=()=>{r.result.createObjectStore("docs");r.result.createObjectStore("blobs")};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+const tx=(d,st,mode,fn)=>new Promise((ok,no)=>{const t=d.transaction(st,mode),s=t.objectStore(st);const r=fn(s);t.oncomplete=()=>ok(r?.result);t.onerror=()=>no(t.error)});
+async function initLocal(){
+ let d;try{d=await idb()}catch{S.loaded=true;$("status").textContent="This browser won't let the page save anything. Try opening it in Chrome or Edge.";return}
+ store.mode="local";store.canUpload=true;$("localBar").hidden=false;
+ const all=async st=>{const keys=await tx(d,st,"readonly",s=>s.getAllKeys()),vals=await tx(d,st,"readonly",s=>s.getAll());return keys.map((k,i)=>[k,vals[i]])};
+ const load=async()=>{
+  const docs=await all("docs");S.items=new Map();S.prog=new Map();
+  for(const [k,v] of docs){const [c,id]=k.split("/");if(c==="blueprints")S.items.set(id,norm({...v,id}));if(c==="progress")S.prog.set(id,{built:!!v.built});if(k==="meta/run"){S.run=v;$("runName").textContent=v.name||"My colony"}}
+  S.loaded=true;refresh();
+ };
+ for(const [k,b] of await all("blobs"))store.urls.set(k,URL.createObjectURL(b));
+ store.set=async(p,o)=>{await tx(d,"docs","readwrite",s=>s.put(JSON.parse(JSON.stringify(o)),p));await load()};
+ store.del=async p=>{await tx(d,"docs","readwrite",s=>s.delete(p));await load()};
+ store.upload=async f=>{const id="img"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);await tx(d,"blobs","readwrite",s=>s.put(f,id));store.urls.set(id,URL.createObjectURL(f));return id};
+ store.blob=id=>tx(d,"blobs","readonly",s=>s.get(id));
+ store.dump=()=>all("docs");
+ await load();
+}
+
+/* ================= tile grid ================= */
+function gridSVG(w,h,g,hover){
+ if(!g||!w)return "";
+ const {size,ox,oy}=g,x0=((ox%size)+size)%size,y0=((oy%size)+size)%size;
+ let L="";const lab=[];
+ const cols=Math.ceil((w-x0)/size),rows=Math.ceil((h-y0)/size);
+ for(let i=0,x=x0;x<=w+0.01;i++,x+=size)L+=`<line class="${i%5===0?"gl5":"gl"}" x1="${x}" y1="0" x2="${x}" y2="${h}"/>`;
+ for(let j=0,y=y0;y<=h+0.01;j++,y+=size)L+=`<line class="${j%5===0?"gl5":"gl"}" x1="0" y1="${y}" x2="${w}" y2="${y}"/>`;
+ const fs=Math.max(10,size*.3),every=size>=40?1:5;
+ for(let i=0;i<cols;i++)if((i+1)%every===0||i===0)lab.push(`<text class="glab" x="${x0+i*size+size/2}" y="${Math.max(fs,y0+fs*1.05)}" text-anchor="middle" font-size="${fs}">${i+1}</text>`);
+ for(let j=0;j<rows;j++)if((j+1)%every===0||j===0)lab.push(`<text class="glab" x="${x0+fs*.3}" y="${y0+j*size+size/2+fs*.35}" font-size="${fs}">${j+1}</text>`);
+ const hi=hover?`<rect class="ghi" x="${x0+hover[0]*size}" y="${y0+hover[1]*size}" width="${size}" height="${size}"/>`:"";
+ return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" data-grid>${L}${hi}${lab.join("")}</svg>`;
+}
+function tileAt(svg,e,g){
+ const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal,x=(e.clientX-r.left)*vb.width/r.width,y=(e.clientY-r.top)*vb.height/r.height;
+ const x0=((g.ox%g.size)+g.size)%g.size,y0=((g.oy%g.size)+g.size)%g.size;
+ return [Math.floor((x-x0)/g.size),Math.floor((y-y0)/g.size)];
+}
+const curGrid=()=>{const b=S.items.get(S.sel);return S.adjust&&S.gdraft?S.gdraft:b?gridOf(b,S.ov):null};
+function drawGrids(){
+ document.querySelectorAll(".pw").forEach(pw=>{
+  const img=pw.querySelector("img");if(!img)return;
+  const go=()=>{pw.querySelector("svg")?.remove();const g=S.showGrid?curGrid():null;pw.classList.toggle("on",!!g);
+   if(g)pw.insertAdjacentHTML("beforeend",gridSVG(img.naturalWidth,img.naturalHeight,g,pw.dataset.hover?JSON.parse(pw.dataset.hover):null));
+   const rd=$("gRead");if(rd&&img.id==="big"){rd.textContent=g?`About ${Math.round((img.naturalWidth-((g.ox%g.size)+g.size)%g.size)/g.size*10)/10} × ${Math.round((img.naturalHeight-((g.oy%g.size)+g.size)%g.size)/g.size*10)/10} tiles in this picture`:""}};
+  img.complete&&img.naturalWidth?go():img.addEventListener("load",go,{once:true});
+ });
+}
+document.addEventListener("pointermove",e=>{
+ const svg=e.target.closest?.("svg[data-grid]");if(!svg)return;const g=curGrid();if(!g)return;
+ const t=tileAt(svg,e,g),pw=svg.parentElement,k=JSON.stringify(t);if(pw.dataset.hover===k)return;pw.dataset.hover=k;
+ svg.querySelector(".ghi")?.remove();
+ const x0=((g.ox%g.size)+g.size)%g.size,y0=((g.oy%g.size)+g.size)%g.size;
+ svg.insertAdjacentHTML("beforeend",`<rect class="ghi" x="${x0+t[0]*g.size}" y="${y0+t[1]*g.size}" width="${g.size}" height="${g.size}"/>`);
+ const h=$("gHover");if(h)h.textContent=`Column ${t[0]+1}, row ${t[1]+1}`;
+});
+document.addEventListener("pointerleave",e=>{},true);
+
+/* ================= gallery / detail ================= */
+$("e_cat").innerHTML=CATS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("");
+$("e_dlc").innerHTML=DLCS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("");
+$("e_stage").innerHTML=STAGES.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("");
+
+function visible(){
+ const q=S.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+ return [...S.items.values()].filter(b=>(S.cat==="all"||b.category===S.cat)&&(!q.length||q.every(w=>[b.title,b.notes,cat(b.category)[1],...b.tags,...Object.values(b.overlays).map(o=>o.note)].join(" ").toLowerCase().includes(w))))
+  .sort((a,b)=>CATS.findIndex(c=>c[0]===a.category)-CATS.findIndex(c=>c[0]===b.category)||a.title.localeCompare(b.title));
+}
+function refresh(){if(!$("edit").open&&!S.adjust)render()}
+function render(){
+ const b=S.items.get(S.sel);
+ $("gallery").hidden=!!b;$("detail").hidden=!b;$("home").hidden=!b;
+ const n=[...S.items.keys()].filter(built).length;
+ $("runStat").textContent=S.items.size?`· ${n} of ${S.items.size} built`:"";
+ b?renderDetail(b):renderGallery();
+}
+function renderGallery(){
+ const count=k=>[...S.items.values()].filter(b=>k==="all"||b.category===k).length;
+ $("chips").innerHTML=S.items.size?[["all","All builds","var(--ink)"],...CATS].filter(c=>c[0]==="all"||count(c[0])||S.cat===c[0])
+  .map(c=>`<button class="chip" type="button" data-cat="${c[0]}" style="--c:${c[2]}" aria-pressed="${S.cat===c[0]}"><i></i>${esc(c[1])} <small>${count(c[0])}</small></button>`).join(""):"";
+ const v=visible();
+ $("status").textContent=!S.loaded?"Loading your blueprints…":S.items.size?(v.length?"":"No blueprint matches."):"";
+ if(S.loaded&&!S.items.size){$("list").innerHTML="";$("status").innerHTML=`<div class="empty"><h2>No blueprints yet</h2><p>Each blueprint is a set of screenshots of one build, one per overlay, so you can rebuild it tile by tile in a new colony.</p><ol><li>In game, pause and screenshot the build in the normal view. Then switch overlays (power, plumbing, ventilation, automation…) and screenshot each one from the same spot.</li><li>Click <b>Add blueprint</b>, name it, and paste or drop each screenshot into its overlay slot.</li><li>Open it, line up the tile grid once, and flip between overlays while you build.</li></ol><button class="btn p" type="button" data-act="add">Add your first blueprint</button></div>`;return}
+ $("list").innerHTML=v.map(b=>{const c=cat(b.category),img=firstImg(b),ovs=ovList(b),u=img&&store.url(img);
+  return `<button class="card" type="button" data-id="${esc(b.id)}" style="--c:${c[2]}"><div class="th">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:"No screenshot yet"}</div>
+  <div class="t"><h3>${esc(b.title)}</h3><p>${esc(c[1])} · ${esc(lab(STAGES,b.stage))}${built(b.id)?' · <span class="built">Built</span>':""}</p>
+  <div class="dots">${ovs.map(o=>`<span>${o[1]}</span>`).join("")}</div></div></button>`}).join("");
+}
+function renderDetail(b){
+ const c=cat(b.category),ovs=ovList(b);
+ if(!b.overlays[S.ov])S.ov=ovs[0]?.[0]||"base";
+ const cur=b.overlays[S.ov],v=safeUrl(b.video.url),u=cur?.img&&store.url(cur.img),g=gridOf(b,S.ov);
+ const gd=S.gdraft||g||{size:64,ox:0,oy:0};
+ $("detail").innerHTML=`<div class="dhead"><div><p style="color:${c[2]}">${esc(c[1])} · ${esc(lab(STAGES,b.stage))} · ${esc(lab(DLCS,b.dlc))}</p><h2>${esc(b.title)}</h2></div>
+ <div class="acts"><button class="btn ${built(b.id)?"":"p"}" type="button" id="tBuilt">${built(b.id)?"Built ✓ (undo)":"Mark as built"}</button><button class="btn" type="button" id="eBtn">Edit</button></div></div>
+ ${ovs.length?`<div class="ovt" role="tablist" aria-label="Overlays">${ovs.map(o=>`<button type="button" role="tab" data-ov="${o[0]}" style="--c:${o[2]}" aria-selected="${S.ov===o[0]}"><i></i>${o[1]}</button>`).join("")}</div>`:""}
+ <div class="stage">${u?`<div class="pw"><img id="big" src="${esc(u)}" alt="${esc(b.title)}, ${esc(lab(OVS,S.ov))} overlay"></div>`:`<div class="none">No screenshot for this overlay yet. Use Edit to add one.</div>`}</div>
+ ${u?`<div class="gtools">
+  <button class="btn ${S.showGrid?"p":""}" type="button" id="gToggle" aria-pressed="${S.showGrid}">${S.showGrid?"Hide tile grid":"Show tile grid"}</button>
+  <button class="btn" type="button" id="gAdjust" aria-expanded="${S.adjust}">${g?"Adjust grid":"Line up the grid"}</button>
+  <button class="btn" type="button" id="gZoom">Full size</button>
+  <span class="read" id="gRead"></span> <span class="tip" id="gHover">${S.showGrid&&(g||S.adjust)?"Point at a tile to see its column and row.":S.showGrid?"Use Line up the grid to match it to the game's tiles.":""}</span></div>
+ ${S.adjust?`<div class="adj" id="adj">
+  <label>Tiles across the picture<input type="number" id="gTiles" min="1" step="0.5" value="${esc(Math.round(($("big")?.naturalWidth||0)/gd.size*10)/10||"")}"></label>
+  <label>Tile size in pixels<input type="number" id="gSize" min="4" step="0.1" value="${esc(gd.size)}"></label>
+  <label>Shift left and right<input type="range" id="gOx" min="0" max="${esc(gd.size)}" step="0.5" value="${esc(((gd.ox%gd.size)+gd.size)%gd.size)}"></label>
+  <label>Shift up and down<input type="range" id="gOy" min="0" max="${esc(gd.size)}" step="0.5" value="${esc(((gd.oy%gd.size)+gd.size)%gd.size)}"></label>
+  <div class="row"><label><input type="checkbox" id="gAll" ${b.overlays[S.ov]?.grid?"":"checked"}> Use this grid for every overlay of this build</label></div>
+  <div class="row"><span class="tip">Count the tiles across one row in the picture (a cot is 2 wide, a door 1) and type it above, then slide until the lines sit on tile edges.</span></div>
+  <div class="row"><button class="btn p" type="button" id="gSave">Save grid</button><button class="btn" type="button" id="gCancel">Cancel</button>${g?`<button class="btn warn" type="button" id="gClear">Remove grid</button>`:""}</div>
+ </div>`:""}`:""}
+ ${cur?.note?`<p class="ovnote">${esc(cur.note)}</p>`:""}
+ ${ovs.length>1?`<p class="hint">Press the left and right arrow keys to flip overlays.</p>`:""}
+ <div class="info">
+  ${b.notes?`<div><h3>Notes</h3><p class="notes">${esc(b.notes)}</p></div>`:""}
+  ${v||b.tags.length?`<div>${v?`<h3>Source</h3><p><a href="${esc(v)}" target="_blank" rel="noopener">Open the video</a>${b.video.by?" by "+esc(b.video.by):""}</p>`:""}${b.tags.length?`<div class="meta">${b.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`:""}</div>`:""}
+ </div>`;
+ drawGrids();
+ if(S.adjust){const im=$("big");const setT=()=>{if(im.naturalWidth)$("gTiles").value=Math.round(im.naturalWidth/S.gdraft.size*10)/10};im.complete?setT():im.addEventListener("load",setT,{once:true})}
+}
+function stepOv(d){const b=S.items.get(S.sel);if(!b||S.adjust)return;const ovs=ovList(b).map(o=>o[0]);if(ovs.length<2)return;S.ov=ovs[(ovs.indexOf(S.ov)+d+ovs.length)%ovs.length];render();if($("zoom").open)showZoom()}
+function showZoom(){const b=S.items.get(S.sel),o=b?.overlays[S.ov];if(!o?.img)return;$("zWrap").innerHTML=`<img alt="${esc(b.title)}" src="${esc(store.url(o.img))}">`;$("zT").textContent=b.title+" · "+lab(OVS,S.ov);if(!$("zoom").open)$("zoom").showModal();drawGrids()}
+
+/* ================= saving ================= */
+async function save(b){
+ S.items.set(b.id,b);render();
+ if(!store.set){toast("Saving isn't available right now");return false}
+ try{await store.set("blueprints/"+b.id,b);return true}catch(e){toast(e?.code==="quota_exceeded"?"Storage is full":"Couldn't save: "+(e?.message||"try again"));return false}
+}
+let pw=Promise.resolve();
+function setBuilt(id,v){S.prog.set(id,{built:v});render();if(store.set)pw=pw.then(()=>store.set("progress/"+id,{built:v})).catch(()=>toast("Couldn't save the tick"))}
+
+/* grid adjust */
+function gLive(){drawGrids()}
+$("detail").addEventListener("input",e=>{
+ if(!S.adjust)return;const g=S.gdraft,im=$("big");
+ if(e.target.id==="gTiles"&&+e.target.value>0&&im?.naturalWidth){g.size=Math.round(im.naturalWidth/ +e.target.value*100)/100;$("gSize").value=g.size;$("gOx").max=$("gOy").max=g.size}
+ if(e.target.id==="gSize"&&+e.target.value>=4){g.size=+e.target.value;$("gOx").max=$("gOy").max=g.size;if(im?.naturalWidth)$("gTiles").value=Math.round(im.naturalWidth/g.size*10)/10}
+ if(e.target.id==="gOx")g.ox=+e.target.value;
+ if(e.target.id==="gOy")g.oy=+e.target.value;
+ gLive();
+});
+
+/* ================= edit ================= */
+const F=["title","cat","dlc","stage","tags","notes","url","by"];
+function fill(v){F.forEach(k=>$("e_"+k).value=v[k]??"")}
+function readForm(){const o={};F.forEach(k=>o[k]=$("e_"+k).value);return o}
+function openEdit(b){
+ S.editing=b?b.id:"new";$("efTitle").textContent=b?"Edit blueprint":"New blueprint";$("e_del").hidden=!b;
+ fill(b?{title:b.title,cat:b.category,dlc:b.dlc,stage:b.stage,tags:b.tags.join(", "),notes:b.notes,url:b.video.url,by:b.video.by}:{cat:S.cat==="all"?"rooms":S.cat,dlc:"both",stage:"early"});
+ S.draft=b?JSON.parse(JSON.stringify(b.overlays)):{};S.slot="base";renderSlots();
+ $("edit").showModal();
+}
+function renderSlots(){
+ $("slots").innerHTML=OVS.map(o=>{const d=S.draft[o[0]]||{},u=d.img&&store.url(d.img);return `<div class="slot ${S.slot===o[0]?"sel":""}" data-slot="${o[0]}" style="--c:${o[2]}">
+  <h4><i></i>${o[1]}</h4>
+  <button type="button" class="pic" data-pick="${o[0]}" aria-label="${o[1]} screenshot">${u?`<img src="${esc(u)}" alt="">`:d.busy?"Uploading…":"Click, drop or paste"}</button>
+  <textarea data-note="${o[0]}" placeholder="Note for this overlay (optional)" aria-label="${o[1]} note">${esc(d.note||"")}</textarea>
+  ${d.img?`<div class="row"><button class="btn sm warn" type="button" data-clear="${o[0]}">Remove picture</button></div>`:""}</div>`}).join("");
+}
+async function upload(k,file){
+ if(!file||!/^image\//.test(file.type)){toast("That isn't an image");return}
+ if(!store.upload){toast("Picture uploads aren't available in this view");return}
+ S.draft[k]={...(S.draft[k]||{}),busy:true};renderSlots();
+ try{const id=await store.upload(file);const {busy,...rest}=S.draft[k]||{};S.draft[k]={...rest,note:rest.note||"",img:id};toast(lab(OVS,k)+" screenshot added")}
+ catch(e){S.draft[k]={...(S.draft[k]||{}),busy:false};toast(e?.message||"Upload failed")}
+ renderSlots();
+}
+const selSlot=k=>{S.slot=k;$("slots").querySelectorAll(".slot").forEach(x=>x.classList.toggle("sel",x.dataset.slot===k))};
+$("slots").addEventListener("click",e=>{
+ const s=e.target.closest("[data-slot]");if(s)selSlot(s.dataset.slot);
+ const p=e.target.closest("[data-pick]");if(p){selSlot(p.dataset.pick);$("e_file").click()}
+ const c=e.target.dataset.clear;if(c){S.draft[c]={note:S.draft[c]?.note||"",img:""};renderSlots()}
+});
+$("slots").addEventListener("focusin",e=>{const s=e.target.closest("[data-slot]");if(s)selSlot(s.dataset.slot)});
+$("slots").addEventListener("input",e=>{const k=e.target.dataset.note;if(k)S.draft[k]={...(S.draft[k]||{img:""}),note:e.target.value}});
+$("slots").addEventListener("dragover",e=>{const s=e.target.closest("[data-slot]");if(s){e.preventDefault();s.classList.add("over")}});
+$("slots").addEventListener("dragleave",e=>{e.target.closest("[data-slot]")?.classList.remove("over")});
+$("slots").addEventListener("drop",e=>{const s=e.target.closest("[data-slot]");if(!s)return;e.preventDefault();s.classList.remove("over");selSlot(s.dataset.slot);upload(s.dataset.slot,e.dataTransfer.files[0])});
+$("e_file").addEventListener("change",e=>{upload(S.slot,e.target.files[0]);e.target.value=""});
+$("edit").addEventListener("paste",e=>{
+ const f=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith("image/"))?.getAsFile();
+ if(f){e.preventDefault();upload(S.slot,f)}
+});
+$("ef").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(Object.values(S.draft).some(d=>d?.busy)){toast("Wait for the upload to finish");return}
+ const v=readForm(),old=S.items.get(S.editing);
+ const b=norm({id:old?.id,title:v.title,category:v.cat,dlc:v.dlc,stage:v.stage,tags:v.tags,notes:v.notes,video:{url:v.url,by:v.by},overlays:S.draft,grid:old?.grid,created:old?.created,updated:Date.now()});
+ if(v.url&&!b.video.url)toast("Video link must start with https://");
+ S.editing=null;$("edit").close();S.ov=ovList(b)[0]?.[0]||"base";S.sel=b.id;
+ if(location.hash!=="#bp-"+b.id)location.hash="bp-"+b.id;
+ if(await save(b))toast("Saved");
+});
+$("e_cancel").addEventListener("click",()=>{S.editing=null;$("edit").close();render()});
+$("e_del").addEventListener("click",()=>ask("Delete this blueprint?","It's removed from your book for good.",false,async()=>{
+ const id=S.editing;S.editing=null;$("edit").close();S.items.delete(id);S.prog.delete(id);goHome();
+ try{await store.del("blueprints/"+id);await store.del("progress/"+id);toast("Deleted")}catch{toast("Couldn't delete")}
+}));
+
+/* ================= confirm ================= */
+let onYes=null;
+function ask(t,p,withName,fn){$("cfT").textContent=t;$("cfP").textContent=p;$("cfL").hidden=!withName;$("cfYes").textContent=withName?"Start fresh":"Delete";onYes=fn;$("conf").showModal()}
+$("cfNo").addEventListener("click",()=>$("conf").close());
+$("cfYes").addEventListener("click",()=>{$("conf").close();onYes&&onYes()});
+$("newRun").addEventListener("click",()=>{$("cfName").value="";ask("Start a new playthrough?","This clears every built mark. Your blueprints stay.",true,async()=>{
+ const name=$("cfName").value.trim()||"New colony",ids=[...S.prog.keys()];S.prog.clear();S.run={name,started:Date.now()};$("runName").textContent=name;render();
+ if(!store.set)return;try{await store.set("meta/run",S.run);for(const id of ids)await store.del("progress/"+id);toast("Fresh colony started")}catch{toast("Couldn't reset everything, try again")}
+})});
+
+/* ================= backup (local copy) ================= */
+const toDataUrl=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
+$("bkOut").addEventListener("click",async()=>{
+ try{
+  const docs=Object.fromEntries(await store.dump()),images={};
+  for(const b of S.items.values())for(const o of Object.values(b.overlays))if(o.img&&!images[o.img]){const bl=await store.blob(o.img);if(bl)images[o.img]=await toDataUrl(bl)}
+  const blob=new Blob([JSON.stringify({app:"oni-blueprint-book",version:1,saved:Date.now(),docs,images})],{type:"application/json"});
+  const a=document.createElement("a");const d=new Date();a.href=URL.createObjectURL(blob);a.download=`oni-blueprints-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}.json`;document.body.append(a);a.click();a.remove();
+  toast("Backup saved to your downloads");
+ }catch(e){toast("Couldn't make the backup: "+(e?.message||"error"))}
+});
+$("bkIn").addEventListener("click",()=>$("bkFile").click());
+$("bkFile").addEventListener("change",async e=>{
+ const f=e.target.files[0];e.target.value="";if(!f)return;
+ let data;try{data=JSON.parse(await f.text())}catch{toast("That file isn't a blueprint backup");return}
+ if(data?.app!=="oni-blueprint-book"||typeof data.docs!=="object"){toast("That file isn't a blueprint backup");return}
+ toast("Restoring…");const map={};let n=0;
+ try{
+  for(const [id,url] of Object.entries(data.images||{})){if(!okId(id)||!/^data:image\//.test(url))continue;
+   const [h,b64]=url.split(","),type=h.slice(5).split(";")[0],bin=atob(b64),arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+   map[id]=await store.upload(new File([arr],id,{type}))}
+  for(const [p,v] of Object.entries(data.docs)){
+   if(!/^(blueprints|progress)\/[a-z0-9][a-z0-9-]{0,80}$|^meta\/run$/.test(p)||!v||typeof v!=="object")continue;
+   let o=v;if(p.startsWith("blueprints/")){o=norm({...v,id:p.split("/")[1]});for(const ov of Object.values(o.overlays))if(ov.img)ov.img=map[ov.img]||ov.img;n++}
+   await store.set(p,o);
+  }
+  toast(`Restored ${n} blueprint${n===1?"":"s"}`);
+ }catch(err){toast("Restore stopped: "+(err?.message||"error"))}
+});
+
+/* ================= navigation & events ================= */
+function goHome(){history.pushState(null,"",location.pathname+location.search);S.sel=null;S.adjust=false;S.gdraft=null;render()}
+function route(){const m=location.hash.match(/^#bp-([a-z0-9-]+)$/);S.sel=m?m[1]:null;S.adjust=false;S.gdraft=null;render();scrollTo(0,0)}
+addEventListener("hashchange",route);addEventListener("popstate",route);
+$("home").addEventListener("click",goHome);
+$("addBtn").addEventListener("click",()=>openEdit(null));
+$("q").addEventListener("input",e=>{S.q=e.target.value;if(S.sel)goHome();else render()});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b){S.cat=b.dataset.cat;render()}});
+$("list").addEventListener("click",e=>{const c=e.target.closest("[data-id]");if(c){S.ov="base";location.hash="bp-"+c.dataset.id}});
+$("status").addEventListener("click",e=>{if(e.target.closest("[data-act]"))openEdit(null)});
+$("detail").addEventListener("click",async e=>{
+ const id=e.target.id,b=S.items.get(S.sel);
+ const t=e.target.closest("[data-ov]");if(t){if(S.adjust){toast("Save or cancel the grid first");return}S.ov=t.dataset.ov;render();return}
+ if(id==="big"||id==="gZoom")showZoom();
+ if(id==="eBtn")openEdit(b);
+ if(id==="tBuilt")setBuilt(S.sel,!built(S.sel));
+ if(id==="gToggle"){S.showGrid=!S.showGrid;try{localStorage.setItem("oni-grid",S.showGrid?"on":"off")}catch{}render()}
+ if(id==="gAdjust"){if(S.adjust){S.adjust=false;S.gdraft=null}else{S.adjust=true;S.showGrid=true;const g=gridOf(b,S.ov);S.gdraft=g?{...g}:{size:Math.round(($("big")?.naturalWidth||1280)/20*10)/10,ox:0,oy:0}}render()}
+ if(id==="gCancel"){S.adjust=false;S.gdraft=null;render()}
+ if(id==="gSave"||id==="gClear"){
+  const nb=JSON.parse(JSON.stringify(b)),g=id==="gSave"?{...S.gdraft}:null;
+  if($("gAll").checked){nb.grid=g;for(const o of Object.values(nb.overlays))delete o.grid}else{if(g)nb.overlays[S.ov].grid=g;else delete nb.overlays[S.ov].grid}
+  S.adjust=false;S.gdraft=null;const x=norm(nb);x.created=b.created;
+  if(await save(x))toast(g?"Grid saved":"Grid removed");
+ }
+});
+addEventListener("keydown",e=>{if(!S.sel||$("edit").open||$("conf").open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==="ArrowRight")stepOv(1);if(e.key==="ArrowLeft")stepOv(-1)});
+$("zPrev").addEventListener("click",()=>stepOv(-1));$("zNext").addEventListener("click",()=>stepOv(1));$("zClose").addEventListener("click",()=>$("zoom").close());
+addEventListener("claude:export",e=>e.detail.setRows("#list",[...S.items.values()].map(b=>({Name:b.title,Category:cat(b.category)[1],Stage:lab(STAGES,b.stage),Overlays:ovList(b).map(o=>o[1]+(b.overlays[o[0]].note?": "+b.overlays[o[0]].note:"")).join("; "),Notes:b.notes,Video:b.video.url,Built:built(b.id)?"Yes":"No"}))));
+
+/* keep an unsaved edit across page updates (online version) */
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({editing:S.editing,form:S.editing?readForm():null,draft:S.editing?S.draft:null}));
+const boot=d=>{if(d?.editing)S.pending=d};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+
+/* ================= start ================= */
+route();
+(async()=>{
+ const cl=window.claude;
+ if(cl?.use){
+  const db=await cl.use("db");
+  if(db){const assets=await cl.use("assets").catch(()=>null);return initOnline(db,assets)}
+  S.loaded=true;$("status").textContent="Your saved blueprints can't be reached from this view.";render();return;
+ }
+ await initLocal();
+})();
+}
+</script>
+</body>
+</html>

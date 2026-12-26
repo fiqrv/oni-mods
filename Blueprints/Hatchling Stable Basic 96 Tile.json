@@ -1,0 +1,723 @@
+{
+  "Format": "BlueprintMod/1",
+  "Name": "Hatchling Stable Basic 96 Tile",
+  "Width": 27,
+  "Height": 6,
+  "Buildings": [
+    {
+      "Id": "Tile",
+      "X": 0,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 1,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 2,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 3,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 4,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 5,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 6,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 7,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 8,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 9,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 10,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 11,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 12,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 13,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 14,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 15,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 16,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 17,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 18,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 19,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 20,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 21,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 22,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 23,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 24,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 25,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 26,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Door",
+      "X": 0,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "StorageLocker",
+      "X": 19,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "StorageLocker",
+      "X": 20,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Door",
+      "X": 21,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "CreatureFeeder",
+      "X": 22,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "CritterDropOff",
+      "X": 23,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "RanchStation",
+      "X": 24,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Door",
+      "X": 26,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Door",
+      "X": 0,
+      "Y": 3,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Door",
+      "X": 20,
+      "Y": 3,
+      "Orientation": "R90",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Door",
+      "X": 26,
+      "Y": 3,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 0,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 1,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 2,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 3,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 4,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 5,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 6,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 7,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 8,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 9,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 10,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 11,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 12,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 13,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 14,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 15,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 16,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 17,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 18,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 19,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 20,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 21,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 22,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 23,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 24,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 25,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 26,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "SandStone"
+      ],
+      "Facade": null,
+      "Connections": 0
+    }
+  ]
+}

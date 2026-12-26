@@ -1,0 +1,1779 @@
+{
+  "Format": "BlueprintMod/1",
+  "Name": "Basic Washroom 64 Tile Left",
+  "Width": 24,
+  "Height": 6,
+  "Buildings": [
+    {
+      "Id": "Tile",
+      "X": 0,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 1,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 2,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 3,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 4,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 5,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 5,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 2
+    },
+    {
+      "Id": "LiquidConduitBridge",
+      "X": 5,
+      "Y": 1,
+      "Orientation": "R90",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Wire",
+      "X": 5,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 6
+    },
+    {
+      "Id": "Tile",
+      "X": 6,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 6,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Wire",
+      "X": 6,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 7,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 7,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 7
+    },
+    {
+      "Id": "Wire",
+      "X": 7,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 8,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 8,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Wire",
+      "X": 8,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 9,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 9,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 7
+    },
+    {
+      "Id": "Wire",
+      "X": 9,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 10,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 10,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Wire",
+      "X": 10,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 11,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 11,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 7
+    },
+    {
+      "Id": "Wire",
+      "X": 11,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 12,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 12,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Wire",
+      "X": 12,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 13,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 13,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 7
+    },
+    {
+      "Id": "Wire",
+      "X": 13,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 14,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 14,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Wire",
+      "X": 14,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 15,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 15,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 7
+    },
+    {
+      "Id": "Wire",
+      "X": 15,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 16,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 16,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Wire",
+      "X": 16,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 17,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 17,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 7
+    },
+    {
+      "Id": "Wire",
+      "X": 17,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 18,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 18,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Wire",
+      "X": 18,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 19,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 19,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 7
+    },
+    {
+      "Id": "Wire",
+      "X": 19,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 20,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 20,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Wire",
+      "X": 20,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 21,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 21,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 5
+    },
+    {
+      "Id": "Wire",
+      "X": 21,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 22,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Wire",
+      "X": 22,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 23,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Wire",
+      "X": 23,
+      "Y": 0,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "LiquidReservoir",
+      "X": 0,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "WaterPurifier",
+      "X": 3,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": "permit_waterpurifier_neutronium",
+      "Connections": 0
+    },
+    {
+      "Id": "Wire",
+      "X": 5,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 8
+    },
+    {
+      "Id": "Door",
+      "X": 6,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "FlushToilet",
+      "X": 7,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": "permit_toiletflush_hatch",
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 7,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 8
+    },
+    {
+      "Id": "FlushToilet",
+      "X": 9,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": "permit_toiletflush_hatch",
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 9,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 8
+    },
+    {
+      "Id": "FlushToilet",
+      "X": 11,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": "permit_toiletflush_hatch",
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 11,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 8
+    },
+    {
+      "Id": "FlushToilet",
+      "X": 13,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": "permit_toiletflush_hatch",
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 13,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 8
+    },
+    {
+      "Id": "WashSink",
+      "X": 15,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": "permit_wash_sink_hatch",
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 15,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 8
+    },
+    {
+      "Id": "WashSink",
+      "X": 17,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": "permit_wash_sink_hatch",
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 17,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 8
+    },
+    {
+      "Id": "WashSink",
+      "X": 19,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": "permit_wash_sink_hatch",
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 19,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 8
+    },
+    {
+      "Id": "WashSink",
+      "X": 21,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": "permit_wash_sink_hatch",
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 21,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 8
+    },
+    {
+      "Id": "Door",
+      "X": 23,
+      "Y": 1,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 5,
+      "Y": 2,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 4
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 8,
+      "Y": 2,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 4
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 10,
+      "Y": 2,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 4
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 12,
+      "Y": 2,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 4
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 14,
+      "Y": 2,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 4
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 16,
+      "Y": 2,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 4
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 18,
+      "Y": 2,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 4
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 20,
+      "Y": 2,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 4
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 22,
+      "Y": 2,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 4
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 1,
+      "Y": 3,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 4
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 2,
+      "Y": 3,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 2
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 3,
+      "Y": 3,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 1
+    },
+    {
+      "Id": "LiquidConduitBridge",
+      "X": 3,
+      "Y": 4,
+      "Orientation": "R90",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 5,
+      "Y": 3,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 8
+    },
+    {
+      "Id": "Door",
+      "X": 6,
+      "Y": 3,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 8,
+      "Y": 3,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 8
+    },
+    {
+      "Id": "LiquidConduitBridge",
+      "X": 8,
+      "Y": 4,
+      "Orientation": "R270",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 10,
+      "Y": 3,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 8
+    },
+    {
+      "Id": "LiquidConduitBridge",
+      "X": 10,
+      "Y": 4,
+      "Orientation": "R270",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 12,
+      "Y": 3,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 8
+    },
+    {
+      "Id": "LiquidConduitBridge",
+      "X": 12,
+      "Y": 4,
+      "Orientation": "R270",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 14,
+      "Y": 3,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 8
+    },
+    {
+      "Id": "LiquidConduitBridge",
+      "X": 14,
+      "Y": 4,
+      "Orientation": "R270",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 16,
+      "Y": 3,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 8
+    },
+    {
+      "Id": "LiquidConduitBridge",
+      "X": 16,
+      "Y": 4,
+      "Orientation": "R270",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 18,
+      "Y": 3,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 8
+    },
+    {
+      "Id": "LiquidConduitBridge",
+      "X": 18,
+      "Y": 4,
+      "Orientation": "R270",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 20,
+      "Y": 3,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 8
+    },
+    {
+      "Id": "LiquidConduitBridge",
+      "X": 20,
+      "Y": 4,
+      "Orientation": "R270",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 22,
+      "Y": 3,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 8
+    },
+    {
+      "Id": "LiquidConduitBridge",
+      "X": 22,
+      "Y": 4,
+      "Orientation": "R270",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Door",
+      "X": 23,
+      "Y": 3,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Cuprite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 1,
+      "Y": 4,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 10
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 2,
+      "Y": 4,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 3,
+      "Y": 4,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 5
+    },
+    {
+      "Id": "Tile",
+      "X": 0,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 1,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 2,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "Tile",
+      "X": 3,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 3,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 10
+    },
+    {
+      "Id": "Tile",
+      "X": 4,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 4,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 5,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 5,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 6,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 6,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 7,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 7,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 8,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 8,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 9,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 9,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 10,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 10,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 11,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 11,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 12,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 12,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 13,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 13,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 14,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 14,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 15,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 15,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 16,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 16,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 17,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 17,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 18,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 18,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 19,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 19,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 20,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 20,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 21,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 21,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 3
+    },
+    {
+      "Id": "Tile",
+      "X": 22,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    },
+    {
+      "Id": "LiquidConduit",
+      "X": 22,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 1
+    },
+    {
+      "Id": "Tile",
+      "X": 23,
+      "Y": 5,
+      "Orientation": "Neutral",
+      "Elements": [
+        "Granite"
+      ],
+      "Facade": null,
+      "Connections": 0
+    }
+  ]
+}
